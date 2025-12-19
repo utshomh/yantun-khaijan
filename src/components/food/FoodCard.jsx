@@ -1,13 +1,9 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, Bookmark } from "lucide-react";
-import useCart from "@/hooks/useCart";
+import { Eye } from "lucide-react";
+import AddToCart from "../cart/AddToCart";
 
 export function FoodCard({ food }) {
-  const { addToCart } = useCart();
-
   return (
     <div className="bg-base-200 rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-md transition">
       {/* Image */}
@@ -31,10 +27,8 @@ export function FoodCard({ food }) {
           <span className="font-bold text-primary">৳ {food.price}</span>
         </div>
 
-        <div className="ml-auto w-fit flex items-center gap-2">
-          <button className="btn btn-sm" onClick={() => addToCart(food)}>
-            Add to Cart <Bookmark className="w-5" />
-          </button>
+        <div className="ml-auto w-fit flex items-center flex-wrap gap-2">
+          <AddToCart item={food} />
           <Link href={`/foods/${food.id}`} className="btn btn-sm">
             View <Eye className="w-5" />
           </Link>

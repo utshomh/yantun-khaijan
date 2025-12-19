@@ -1,8 +1,10 @@
 import axios from "axios";
 
-export const getFoods = async () =>
+export const getFoods = async (search) =>
   axios
-    .get("https://taxi-kitchen-api.vercel.app/api/v1/foods/random")
+    .get(
+      `https://taxi-kitchen-api.vercel.app/api/v1/foods/random?search=${search}`
+    )
     .then(async (res) => {
       await new Promise((resolve) => setTimeout(resolve, 500));
       return res.data.foods;

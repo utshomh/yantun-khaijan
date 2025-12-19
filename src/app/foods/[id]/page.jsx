@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getFood } from "@/lib/api";
 import { Play } from "lucide-react";
+import AddToCart from "@/components/cart/AddToCart";
 
 export default async function Food({ params }) {
   const { id } = await params;
@@ -37,7 +38,7 @@ export default async function Food({ params }) {
           <p className="text-2xl font-semibold text-primary">৳ {food.price}</p>
 
           <div className="flex gap-3 pt-4">
-            <button className="btn">Order Now</button>
+            <AddToCart item={food} />
 
             <Link href={food.video} target="_blank" className="btn btn-outline">
               Watch Recipe <Play className="w-5" />
