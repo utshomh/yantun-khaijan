@@ -2,23 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import CartItem from "./CartItem";
 import { X, ShoppingCart, ShoppingBasket } from "lucide-react";
-
-const mockCartItems = [
-  {
-    id: 53077,
-    title: "Cabbage Soup",
-    foodImg:
-      "https://www.themealdb.com/images/media/meals/60oc3k1699009846.jpg",
-    price: 654,
-    category: "Vegetarian",
-  },
-];
+import useCart from "@/hooks/useCart";
+import CartItem from "./CartItem";
 
 export default function Cart() {
+  const { cart, removeFromCart } = useCart();
   const [open, setOpen] = useState(false);
-  const cartIsEmpty = mockCartItems.length === 0;
+  const cartIsEmpty = cart.length === 0;
 
   return (
     <div className="relative">
@@ -26,7 +17,7 @@ export default function Cart() {
       <button onClick={() => setOpen(!open)} className="btn btn-sm btn-outline">
         <ShoppingCart className="w-5" />
         <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary text-white text-xs flex items-center justify-center">
-          {mockCartItems.length}
+          {cart.length}
         </span>
       </button>
 
@@ -57,8 +48,12 @@ export default function Cart() {
               </div>
             ) : (
               <>
-                {mockCartItems.map((item) => (
-                  <CartItem key={item.id} item={item} onDelete={() => {}} />
+                {cart.map((item) => (
+                  <CartItem
+                    key={item.id}
+                    item={item}
+                    onDelete={() => removeFromCart(item.id)}
+                  />
                 ))}
               </>
             )}

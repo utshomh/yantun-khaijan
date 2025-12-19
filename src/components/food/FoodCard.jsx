@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Eye } from "lucide-react";
-import { Bookmark } from "lucide-react";
+import { Eye, Bookmark } from "lucide-react";
+import useCart from "@/hooks/useCart";
 
 export function FoodCard({ food }) {
+  const { addToCart } = useCart();
+
   return (
     <div className="bg-base-200 rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-md transition">
       {/* Image */}
@@ -30,7 +32,7 @@ export function FoodCard({ food }) {
         </div>
 
         <div className="ml-auto w-fit flex items-center gap-2">
-          <button className="btn btn-sm">
+          <button className="btn btn-sm" onClick={() => addToCart(food)}>
             Add to Cart <Bookmark className="w-5" />
           </button>
           <Link href={`/foods/${food.id}`} className="btn btn-sm">
