@@ -83,7 +83,7 @@ body {
 .btn {
   @apply inline-flex items-center justify-center gap-2
     px-6 py-3
-    rounded-xl
+    rounded
     font-semibold
     text-white
     bg-primary
@@ -104,4 +104,8 @@ body {
 
 .btn-sm {
   @apply px-4 py-2.5 text-sm;
+}
+
+.btn-xs {
+  @apply px-2 py-1 text-sm;
 }

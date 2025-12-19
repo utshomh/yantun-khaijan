@@ -1,5 +1,6 @@
 import Logo from "./Logo";
 import NavLink from "./NavLink";
+import Cart from "./cart/Cart";
 
 export default function Header() {
   return (
@@ -9,6 +10,7 @@ export default function Header() {
       <nav className="flex items-center gap-2">
         <NavLink href="/foods">Foods</NavLink>
         <NavLink href="/reviews">Reviews</NavLink>
+        <Cart />
       </nav>
     </header>
   );
