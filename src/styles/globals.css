@@ -89,6 +89,7 @@ body {
     bg-primary
     shadow-md
     transition-all duration-200
+    cursor-pointer
     hover:bg-primary-hover
     hover:shadow-lg
     active:scale-95
