@@ -81,7 +81,7 @@ body {
 
 /* Buttons */
 .btn {
-  @apply inline-flex items-center justify-center
+  @apply inline-flex items-center justify-center gap-2
     px-6 py-3
     rounded-xl
     font-semibold
@@ -96,12 +96,12 @@ body {
     disabled:opacity-50 disabled:cursor-not-allowed;
 }
 
-.btn-secondary {
-  @apply bg-secondary text-black hover:opacity-90;
-}
-
 .btn-outline {
   @apply bg-transparent text-primary
     border-2 border-primary
     hover:bg-primary hover:text-white;
+}
+
+.btn-sm {
+  @apply px-4 py-2.5 text-sm;
 }

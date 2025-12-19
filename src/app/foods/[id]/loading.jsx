@@ -1,7 +1,7 @@
 export default function FoodSkeleton() {
   return (
-    <div className="min-h-screen bg-base-100 py-10 animate-pulse">
-      <div className="max-w-5xl mx-auto px-6 grid gap-8 md:grid-cols-2">
+    <div className="flex-1 px-6 bg-base-100 animate-pulse">
+      <div className="max-w-5xl grid gap-8 md:grid-cols-2">
         {/* Image skeleton */}
         <div className="w-full h-80 rounded-2xl bg-base-300 border border-border" />
 

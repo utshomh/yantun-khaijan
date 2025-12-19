@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
       >
         <Header />
 
-        <main className="px-6">{children}</main>
+        {children}
 
         <Footer />
       </body>

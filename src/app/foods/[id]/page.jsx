@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getFood } from "@/lib/api";
+import { Play } from "lucide-react";
 
 export default async function Food({ params }) {
   const { id } = await params;
   const food = await getFood(id);
 
   return (
-    <div className="min-h-screen bg-base-100 py-10">
-      <div className="max-w-5xl mx-auto px-6 grid gap-8 md:grid-cols-2">
+    <div className="flex-1 px-6 bg-base-100">
+      <div className="max-w-5xl grid gap-8 md:grid-cols-2">
         {/* Image */}
         <div className="relative w-full h-80 rounded-2xl overflow-hidden border border-border">
           <Image
@@ -39,7 +40,7 @@ export default async function Food({ params }) {
             <button className="btn">Order Now</button>
 
             <Link href={food.video} target="_blank" className="btn btn-outline">
-              Watch Recipe
+              Watch Recipe <Play className="w-5" />
             </Link>
           </div>
         </div>

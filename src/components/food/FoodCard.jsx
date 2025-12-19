@@ -1,5 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { Eye } from "lucide-react";
+import { Bookmark } from "lucide-react";
 
 export function FoodCard({ food }) {
   return (
@@ -15,18 +19,22 @@ export function FoodCard({ food }) {
       </div>
 
       {/* Content */}
-      <div className="p-4 space-y-2">
-        <h3 className="text-lg font-semibold text-primary line-clamp-1">
-          {food.title}
-        </h3>
+      <div className="p-4 space-y-4">
+        <div className="space-y-1">
+          <h3 className="text-lg font-semibold text-primary line-clamp-1">
+            {food.title}
+          </h3>
 
-        <p className="text-sm text-secondary">{food.category}</p>
-
-        <div className="flex items-center justify-between pt-2">
+          <p className="text-sm text-secondary">{food.category}</p>
           <span className="font-bold text-primary">৳ {food.price}</span>
+        </div>
 
-          <Link href={`/foods/${food.id}`} className="btn px-4 py-2 text-sm">
-            View
+        <div className="ml-auto w-fit flex items-center gap-2">
+          <button className="btn btn-sm">
+            Add to Cart <Bookmark className="w-5" />
+          </button>
+          <Link href={`/foods/${food.id}`} className="btn btn-sm">
+            View <Eye className="w-5" />
           </Link>
         </div>
       </div>
