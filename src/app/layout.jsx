@@ -16,8 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Yantun Khaijan",
-  description: "Aisen to Khaijan",
+  title: {
+    default: "Yantun Khaijan",
+    template: "%s | Yantun Khaijan",
+  },
+  description: "Best Foods in Tap of a Button",
 };
 
 export default function RootLayout({ children }) {

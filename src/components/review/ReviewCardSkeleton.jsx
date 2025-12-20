@@ -1,6 +1,6 @@
 export function ReviewCardSkeleton() {
   return (
-    <div className="bg-base-200 border border-border rounded-2xl p-5 space-y-4 animate-pulse">
+    <div className="bg-base-200 border border-border rounded p-5 space-y-4 animate-pulse">
       {/* User info skeleton */}
       <div className="flex items-center gap-3">
         <div className="h-10 w-10 rounded-full bg-base-300" />

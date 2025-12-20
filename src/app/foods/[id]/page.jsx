@@ -4,8 +4,12 @@ import { Play } from "lucide-react";
 import { getFood } from "@/lib/api";
 import AddToCart from "@/components/cart/AddToCart";
 
-export function generateStaticParams() {
-  return [{ id: "52830" }, { id: "52897" }];
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const { title } = await getFood(id);
+  return {
+    title,
+  };
 }
 
 export default async function Food({ params }) {

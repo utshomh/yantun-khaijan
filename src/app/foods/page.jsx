@@ -2,6 +2,11 @@ import { getFoods } from "@/lib/api";
 import Search from "@/components/Search";
 import FoodCard from "@/components/food/FoodCard";
 
+export const metadata = {
+  title: "All Foods",
+  description: "Best Foods in Tap of a Button",
+};
+
 export default async function Foods({ searchParams }) {
   const { search = "" } = await searchParams;
   const foods = await getFoods(search);

@@ -1,12 +1,12 @@
 import axios from "axios";
 
 export const getFoods = async (search) =>
-  axios
-    .get(
-      `https://taxi-kitchen-api.vercel.app/api/v1/foods/random?search=${search}`,
-      { next: { revalidate: 15 } }
-    )
-    .then(async (res) => res.data.foods);
+  fetch(
+    `https://taxi-kitchen-api.vercel.app/api/v1/foods/random?search=${search}`,
+    { next: { revalidate: 15 } }
+  )
+    .then((res) => res.json())
+    .then((data) => data.foods);
 
 export const getFood = async (id) =>
   axios

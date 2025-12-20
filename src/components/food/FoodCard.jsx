@@ -5,7 +5,7 @@ import AddToCart from "../cart/AddToCart";
 
 export default function FoodCard({ food }) {
   return (
-    <div className="bg-base-200 rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-md transition">
+    <div className="bg-base-200 rounded overflow-hidden border border-border shadow-sm hover:shadow-md transition">
       {/* Image */}
       <div className="relative h-48 w-full">
         <Image

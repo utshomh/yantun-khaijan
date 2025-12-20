@@ -1,6 +1,6 @@
 export function FoodCardSkeleton() {
   return (
-    <div className="bg-base-200 rounded-2xl overflow-hidden border border-border animate-pulse">
+    <div className="bg-base-200 rounded overflow-hidden border border-border animate-pulse">
       {/* Image skeleton */}
       <div className="h-48 w-full bg-base-300" />
 

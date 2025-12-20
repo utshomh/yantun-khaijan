@@ -1,15 +1,21 @@
 "use client";
 
+import { Anek_Bangla } from "next/font/google";
+
 import { Star } from "lucide-react";
 import { Heart } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
+const anek = Anek_Bangla({ options: {} });
+
 export function ReviewCard({ review }) {
   const [likes, setLikes] = useState(review.likes.length);
 
   return (
-    <div className="bg-base-200 border border-border rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+    <div
+      className={`${anek.className} bg-base-200 border border-border rounded p-5 shadow-sm flex flex-col justify-between gap-4`}
+    >
       <div className="space-y-2">
         {/* User info */}
         <div className="flex items-center gap-3">
@@ -32,9 +38,16 @@ export function ReviewCard({ review }) {
 
         {/* Rating */}
         <div className="flex items-center gap-1 text-primary text-sm">
-          {Array.from({ length: review.rating }).map((_, i) => (
-            <Star key={i} className="w-6 h-6 fill-primary stroke-none" />
-          ))}
+          {Array.from({ length: 5 }).map((_, i) =>
+            i < review.rating ? (
+              <Star key={i} className="w-6 h-6 fill-primary stroke-none" />
+            ) : (
+              <Star
+                key={i}
+                className="w-6 h-6 fill-[#f1e7dd] stroke-none opacity-70"
+              />
+            )
+          )}
         </div>
 
         {/* Review text */}

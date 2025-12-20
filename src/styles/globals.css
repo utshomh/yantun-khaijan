@@ -10,7 +10,7 @@
   --primary-hover: #d62839;
   --secondary: #f4a261;
   --accent: #2a9d8f;
-  --muted: #f1e7dd;
+  --muted: #f1e7dd; /* already defined */
 
   /* Base / surfaces */
   --base-100: #fffaf5;
@@ -36,7 +36,7 @@
   --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
-  --color-muted: var(--muted);
+  --color-muted: var(--muted); /* added for Tailwind */
 
   --color-base-100: var(--base-100);
   --color-base-200: var(--base-200);
@@ -59,7 +59,7 @@
     --primary-hover: #ff5252;
     --secondary: #f4a261;
     --accent: #3dd6c6;
-    --muted: #1e1e1e;
+    --muted: #1e1e1e; /* dark mode muted */
 
     --base-100: #121212;
     --base-200: #1c1c1c;
@@ -108,4 +108,17 @@ body {
 
 .btn-xs {
   @apply px-2 py-1 text-sm;
+}
+
+/* Add utilities for muted */
+.bg-muted {
+  background-color: var(--muted);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.fill-muted {
+  fill: var(--muted);
 }
