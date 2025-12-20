@@ -1,8 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getFood } from "@/lib/api";
 import { Play } from "lucide-react";
+import { getFood } from "@/lib/api";
 import AddToCart from "@/components/cart/AddToCart";
+
+export function generateStaticParams() {
+  return [{ id: "52830" }, { id: "52897" }];
+}
 
 export default async function Food({ params }) {
   const { id } = await params;

@@ -1,6 +1,6 @@
 import { getFoods } from "@/lib/api";
 import Search from "@/components/Search";
-import { FoodCard } from "@/components/food/FoodCard";
+import FoodCard from "@/components/food/FoodCard";
 
 export default async function Foods({ searchParams }) {
   const { search = "" } = await searchParams;

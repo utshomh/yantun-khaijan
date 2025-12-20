@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Eye } from "lucide-react";
 import AddToCart from "../cart/AddToCart";
 
-export function FoodCard({ food }) {
+export default function FoodCard({ food }) {
   return (
     <div className="bg-base-200 rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-md transition">
       {/* Image */}
