@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Play } from "lucide-react";
 import { getFood } from "@/lib/api";
 import AddToCart from "@/components/cart/AddToCart";
+import { redirect } from "next/navigation";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
@@ -15,6 +16,8 @@ export async function generateMetadata({ params }) {
 export default async function Food({ params }) {
   const { id } = await params;
   const food = await getFood(id);
+
+  if (!food.title) redirect("/foods");
 
   return (
     <div className="flex-1 px-6 bg-base-100">
