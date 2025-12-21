@@ -1,5 +1,6 @@
 import connect from "@/lib/mongoose";
 import Feedback from "@/models/Feedback";
+import { revalidatePath } from "next/cache";
 
 export async function GET(request) {
   try {
@@ -20,6 +21,7 @@ export async function POST(request) {
     await connect();
     const data = await request.json();
     const feedback = await Feedback.create(data);
+    revalidatePath("/feedbacks");
     return Response.json({ status: 201, feedback });
   } catch (error) {
     console.error(error);

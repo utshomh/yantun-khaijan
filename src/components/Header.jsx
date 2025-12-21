@@ -15,6 +15,7 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-2">
           <NavLink href="/foods">Foods</NavLink>
           <NavLink href="/reviews">Reviews</NavLink>
+          <NavLink href="/feedbacks">Feedbacks</NavLink>
         </nav>
 
         {/* Right: Cart */}
@@ -25,6 +26,7 @@ export default function Header() {
       <div className="md:hidden flex gap-2">
         <NavLink href="/foods">Foods</NavLink>
         <NavLink href="/reviews">Reviews</NavLink>
+        <NavLink href="/feedbacks">Feedbacks</NavLink>
       </div>
     </header>
   );
